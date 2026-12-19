@@ -220,13 +220,13 @@ let cur = null;                        // what the map shows now: {rows, title, 
 const view = { cx: 0, cy: 0, z: 1 };   // centre in projected units, zoom factor
 
 // ------------------------------------------------------------------ data
-const WEB = "data/temperature-*.bin?v=90027e96";                        // web copy only: where its monthly data files are (see make_web.py)
+const WEB = {"1-max": "Part%202/data/temperature-1-max.bin?v=90027e96", "2-max": "Part%201/data/temperature-2-max.bin?v=90027e96", "3-max": "Part%204/data/temperature-3-max.bin?v=90027e96", "4-max": "Part%203/data/temperature-4-max.bin?v=90027e96", "5-max": "Part%202/data/temperature-5-max.bin?v=90027e96", "6-max": "Part%202/data/temperature-6-max.bin?v=90027e96", "7-max": "Part%203/data/temperature-7-max.bin?v=90027e96", "8-max": "Part%204/data/temperature-8-max.bin?v=90027e96", "9-max": "Part%203/data/temperature-9-max.bin?v=90027e96", "10-max": "Part%201/data/temperature-10-max.bin?v=90027e96", "11-max": "Part%204/data/temperature-11-max.bin?v=90027e96", "12-max": "Part%204/data/temperature-12-max.bin?v=90027e96", "1-min": "Part%204/data/temperature-1-min.bin?v=90027e96", "2-min": "Part%202/data/temperature-2-min.bin?v=90027e96", "3-min": "Part%201/data/temperature-3-min.bin?v=90027e96", "4-min": "Part%203/data/temperature-4-min.bin?v=90027e96", "5-min": "Part%203/data/temperature-5-min.bin?v=90027e96", "6-min": "Part%201/data/temperature-6-min.bin?v=90027e96", "7-min": "Part%202/data/temperature-7-min.bin?v=90027e96", "8-min": "Part%201/data/temperature-8-min.bin?v=90027e96", "9-min": "Part%201/data/temperature-9-min.bin?v=90027e96", "10-min": "Part%203/data/temperature-10-min.bin?v=90027e96", "11-min": "Part%204/data/temperature-11-min.bin?v=90027e96", "12-min": "Part%202/data/temperature-12-min.bin?v=90027e96"};                        // web copy only: where its monthly data files are (see make_web.py)
 let waiting = 0;
 async function block(key) {            // one month's packed data: inside this page, or a separate file in the web copy
   if (!WEB) return $("d-" + key).textContent;
   const net = $("net"); waiting++; net.textContent = "Loading data…"; net.hidden = false;
   try {
-    const r = await fetch(WEB.replace("*", key)); if (!r.ok) throw new Error("data file " + r.status);
+    const r = await fetch(WEB[key]); if (!r.ok) throw new Error("data file " + r.status);
     return await r.arrayBuffer();
   } catch (e) { waiting = NaN; net.textContent = "Some data did not load. Check your connection, then reload the page."; throw e; }
   finally { if (--waiting === 0) net.hidden = true; }

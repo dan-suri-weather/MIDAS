@@ -199,13 +199,13 @@ let cur = null;                        // what the map shows now: {rows, title, 
 const view = { cx: 0, cy: 0, z: 1 };   // centre in projected units, zoom factor
 
 // ------------------------------------------------------------------ data
-const WEB = "data/gusts-*.bin?v=37f9477a";                        // web copy only: where its monthly data files are (see make_web.py)
+const WEB = {"1-gust": "Part%201/data/gusts-1-gust.bin?v=37f9477a", "2-gust": "Part%202/data/gusts-2-gust.bin?v=37f9477a", "3-gust": "Part%203/data/gusts-3-gust.bin?v=37f9477a", "4-gust": "Part%201/data/gusts-4-gust.bin?v=37f9477a", "5-gust": "Part%204/data/gusts-5-gust.bin?v=37f9477a", "6-gust": "Part%204/data/gusts-6-gust.bin?v=37f9477a", "7-gust": "Part%203/data/gusts-7-gust.bin?v=37f9477a", "8-gust": "Part%201/data/gusts-8-gust.bin?v=37f9477a", "9-gust": "Part%202/data/gusts-9-gust.bin?v=37f9477a", "10-gust": "Part%204/data/gusts-10-gust.bin?v=37f9477a", "11-gust": "Part%202/data/gusts-11-gust.bin?v=37f9477a", "12-gust": "Part%203/data/gusts-12-gust.bin?v=37f9477a"};                        // web copy only: where its monthly data files are (see make_web.py)
 let waiting = 0;
 async function block(key) {            // one month's packed data: inside this page, or a separate file in the web copy
   if (!WEB) return $("d-" + key).textContent;
   const net = $("net"); waiting++; net.textContent = "Loading data…"; net.hidden = false;
   try {
-    const r = await fetch(WEB.replace("*", key)); if (!r.ok) throw new Error("data file " + r.status);
+    const r = await fetch(WEB[key]); if (!r.ok) throw new Error("data file " + r.status);
     return await r.arrayBuffer();
   } catch (e) { waiting = NaN; net.textContent = "Some data did not load. Check your connection, then reload the page."; throw e; }
   finally { if (--waiting === 0) net.hidden = true; }
